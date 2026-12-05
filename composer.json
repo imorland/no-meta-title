@@ -39,7 +39,7 @@
     }
   },
   "require-dev": {
-    "flarum/phpstan": "^2.0.0",
+    "flarum/phpstan": "^2.0.1",
     "flarum/testing": "^2.0.0"
   },
   "scripts": {
