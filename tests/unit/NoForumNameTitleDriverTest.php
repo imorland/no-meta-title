@@ -17,6 +17,8 @@ use Flarum\Locale\Translator;
 use IanM\NoMetaTitle\NoForumNameTitleDriver;
 use Illuminate\Contracts\View\Factory;
 use Laminas\Diactoros\ServerRequest;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Translation\Loader\ArrayLoader;
 
@@ -45,31 +47,31 @@ class NoForumNameTitleDriverTest extends TestCase
         return $driver->makeTitle($document, $request, $forumApiDocument);
     }
 
-    /** @test */
+    #[Test]
     public function homepage_shows_forum_name()
     {
         $this->assertEquals('My Forum', $this->makeTitle(self::CORE_EN, '/', 'All Discussions'));
     }
 
-    /** @test */
+    #[Test]
     public function page_without_title_shows_forum_name()
     {
         $this->assertEquals('My Forum', $this->makeTitle(self::CORE_EN, '/some-page', null));
     }
 
-    /** @test */
+    #[Test]
     public function homepage_beyond_first_page_keeps_core_title()
     {
         $this->assertEquals('Page 2 - My Forum', $this->makeTitle(self::CORE_EN, '/', 'All Discussions', 2));
     }
 
-    /** @test */
+    #[Test]
     public function page_title_is_used_alone()
     {
         $this->assertEquals('Tom & Jerry', $this->makeTitle(self::CORE_EN, '/d/1-tom-jerry', 'Tom & Jerry'));
     }
 
-    /** @test */
+    #[Test]
     public function first_page_ignores_the_translation_format()
     {
         $strings = ['core.lib.meta_titles.with_page_title' => '{forumName} :: {pageTitle}'];
@@ -77,13 +79,13 @@ class NoForumNameTitleDriverTest extends TestCase
         $this->assertEquals('Tags', $this->makeTitle($strings, '/tags', 'Tags'));
     }
 
-    /** @test */
+    #[Test]
     public function later_pages_keep_the_translated_page_number()
     {
         $this->assertEquals('All Discussions: Page 2', $this->makeTitle(self::CORE_EN, '/all', 'All Discussions', 2));
     }
 
-    public function translatedFormats(): array
+    public static function translatedFormats(): array
     {
         return [
             'hyphen'           => ['{pageTitle}: Seite {pageNumber} - {forumName}', 'Alle Diskussionen: Seite 3'],
@@ -96,11 +98,8 @@ class NoForumNameTitleDriverTest extends TestCase
         ];
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider translatedFormats
-     */
+    #[Test]
+    #[DataProvider('translatedFormats')]
     public function later_pages_remove_the_forum_name_and_its_separator(string $format, string $expected)
     {
         $strings = ['core.lib.meta_titles.with_page_title' => $format];
@@ -108,7 +107,7 @@ class NoForumNameTitleDriverTest extends TestCase
         $this->assertEquals($expected, $this->makeTitle($strings, '/all', 'Alle Diskussionen', 3));
     }
 
-    /** @test */
+    #[Test]
     public function later_pages_keep_punctuation_that_belongs_to_the_page_title()
     {
         $strings = ['core.lib.meta_titles.with_page_title' => '{forumName}|{pageTitle} ({pageNumber})'];
@@ -116,7 +115,7 @@ class NoForumNameTitleDriverTest extends TestCase
         $this->assertEquals('::before and ::after (2)', $this->makeTitle($strings, '/all', '::before and ::after', 2));
     }
 
-    /** @test */
+    #[Test]
     public function later_pages_fall_back_to_core_when_the_forum_name_cannot_be_separated()
     {
         $strings = ['core.lib.meta_titles.with_page_title' => '{pageTitle}, page {pageNumber} of {forumName}'];
