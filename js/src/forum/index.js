@@ -4,11 +4,15 @@ import Application from 'flarum/common/Application';
 
 app.initializers.add('ianm-no-meta-title', () => {
   override(Application.prototype, 'updateTitle', function (original) {
-    const count = this.titleCount ? `(${this.titleCount}) ` : '';
-    const pageTitle = this.title && m.route.get() !== this.forum.attribute('basePath') + '/' ? this.title : '';
-    const title = this.forum.attribute('title');
+    const onHomepage = m.route.get() === this.forum.attribute('basePath') + '/';
 
-    const titleForDisplay = pageTitle ? pageTitle : title;
-    document.title = count + titleForDisplay;
+    if (onHomepage || !this.title) {
+      return original();
+    }
+
+    const count = this.titleCount ? `(${this.titleCount}) ` : '';
+
+    // Same HTML entity handling as core's updateTitle (flarum/framework#3684).
+    document.title = new DOMParser().parseFromString(count + this.title, 'text/html').body.innerText;
   });
 });
