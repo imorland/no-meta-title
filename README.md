@@ -6,6 +6,8 @@ A [Flarum](http://flarum.org) extension. Removes Forum name from html title meta
 
 Usually, Flarum will present the `<title>` meta as `Discussion title - Forum title`. This extension removes `Forum title` from this, resulting in `Discussion title` only.
 
+This works in every language, as it doesn't rely on translations. It sets Flarum's title driver, so it can't be combined with another extension that sets its own title driver.
+
 ### Installation
 
 Install with composer:
