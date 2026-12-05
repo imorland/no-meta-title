@@ -15,7 +15,6 @@ use Flarum\Frontend\Document;
 use Flarum\Frontend\Driver\BasicTitleDriver;
 use Flarum\Locale\Translator;
 use IanM\NoMetaTitle\NoForumNameTitleDriver;
-use Illuminate\Contracts\View\Factory;
 use Laminas\Diactoros\ServerRequest;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
@@ -38,7 +37,7 @@ class NoForumNameTitleDriverTest extends TestCase
         $forumApiDocument = ['data' => ['attributes' => ['title' => 'My Forum']]];
         $request = new ServerRequest([], [], 'http://example.com'.$path);
 
-        $document = new Document($this->createMock(Factory::class), $forumApiDocument, $request);
+        $document = $this->createStub(Document::class);
         $document->title = $pageTitle;
         $document->page = $page;
 

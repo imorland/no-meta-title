@@ -33,6 +33,9 @@
     },
     "flagrow": {
       "discuss": "https://discuss.flarum.org/d/27924"
+    },
+    "branch-alias": {
+      "dev-2.x": "2.x-dev"
     }
   },
   "require-dev": {

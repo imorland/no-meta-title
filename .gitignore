@@ -2,4 +2,6 @@ vendor
 composer.lock
 node_modules
 .phpunit.result.cache
+.phpunit.cache
 tests/integration/tmp
+js/coverage-ts
