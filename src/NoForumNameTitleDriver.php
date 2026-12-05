@@ -21,14 +21,8 @@ class NoForumNameTitleDriver implements TitleDriverInterface
 {
     private const PLACEHOLDER = "\u{E000}forum-name\u{E000}";
 
-    /**
-     * @var BasicTitleDriver
-     */
-    protected $core;
-
-    public function __construct(BasicTitleDriver $core)
+    public function __construct(protected BasicTitleDriver $core)
     {
-        $this->core = $core;
     }
 
     public function makeTitle(Document $document, ServerRequestInterface $request, array $forumApiDocument): string
