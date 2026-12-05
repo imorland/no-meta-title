@@ -108,6 +108,14 @@ class NoForumNameTitleDriverTest extends TestCase
     }
 
     /** @test */
+    public function later_pages_keep_punctuation_that_belongs_to_the_page_title()
+    {
+        $strings = ['core.lib.meta_titles.with_page_title' => '{forumName}|{pageTitle} ({pageNumber})'];
+
+        $this->assertEquals('::before and ::after (2)', $this->makeTitle($strings, '/all', '::before and ::after', 2));
+    }
+
+    /** @test */
     public function later_pages_fall_back_to_core_when_the_forum_name_cannot_be_separated()
     {
         $strings = ['core.lib.meta_titles.with_page_title' => '{pageTitle}, page {pageNumber} of {forumName}'];

@@ -49,7 +49,7 @@ class NoForumNameTitleDriver implements TitleDriverInterface
 
         $title = $this->core->makeTitle($document, $request, $withPlaceholder);
         $placeholder = preg_quote(self::PLACEHOLDER, '/');
-        $separator = '\s*[-–—|·•:]+\s*';
+        $separator = '\s*([-–—|·•:])\g{-1}?\s*';
 
         $stripped = preg_replace("/$separator$placeholder|$placeholder$separator/u", '', $title, 1);
 
