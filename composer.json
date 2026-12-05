@@ -12,7 +12,7 @@
     "forum": "https://discuss.flarum.org/d/27924"
   },
   "require": {
-    "flarum/core": "^1.2.0"
+    "flarum/core": "^1.8.0"
   },
   "authors": [
     {
@@ -34,5 +34,15 @@
     "flagrow": {
       "discuss": "https://discuss.flarum.org/d/27924"
     }
+  },
+  "require-dev": {
+    "flarum/phpstan": "^1.8"
+  },
+  "scripts": {
+    "analyse:phpstan": "phpstan analyse",
+    "clear-cache:phpstan": "phpstan clear-result-cache"
+  },
+  "scripts-descriptions": {
+    "analyse:phpstan": "Run static analysis"
   }
 }
