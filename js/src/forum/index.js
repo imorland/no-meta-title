@@ -12,7 +12,9 @@ app.initializers.add('ianm-no-meta-title', () => {
 
     const count = this.titleCount ? `(${this.titleCount}) ` : '';
 
-    // Same HTML entity handling as core's updateTitle (flarum/framework#3684).
-    document.title = new DOMParser().parseFromString(count + this.title, 'text/html').body.innerText;
+    // Decodes HTML entities like core (flarum/framework#3684), but as RCDATA, so literal tags in a title stay text and no elements are parsed.
+    const decoder = document.createElement('textarea');
+    decoder.innerHTML = count + this.title;
+    document.title = decoder.value;
   });
 });

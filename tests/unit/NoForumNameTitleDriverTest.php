@@ -91,6 +91,7 @@ class NoForumNameTitleDriverTest extends TestCase
             'em dash' => ['{pageTitle}, Seite {pageNumber} — {forumName}', 'Alle Diskussionen, Seite 3'],
             'pipe' => ['{pageTitle}: Seite {pageNumber} | {forumName}', 'Alle Diskussionen: Seite 3'],
             'forum name first' => ['{forumName} | {pageTitle}: Seite {pageNumber}', 'Alle Diskussionen: Seite 3'],
+            'double colon' => ['{pageTitle}: Seite {pageNumber} :: {forumName}', 'Alle Diskussionen: Seite 3'],
             'no spaces' => ['{pageTitle}: Seite {pageNumber}|{forumName}', 'Alle Diskussionen: Seite 3'],
         ];
     }

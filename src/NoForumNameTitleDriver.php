@@ -43,13 +43,13 @@ class NoForumNameTitleDriver implements TitleDriverInterface
             return $document->title;
         }
 
-        // Later pages need the translated "Page N" wording, so render the locale's own format and cut the forum name out of it.
+        // Later pages keep the locale's own "Page N" wording.
         $withPlaceholder = $forumApiDocument;
         Arr::set($withPlaceholder, 'data.attributes.title', self::PLACEHOLDER);
 
         $title = $this->core->makeTitle($document, $request, $withPlaceholder);
         $placeholder = preg_quote(self::PLACEHOLDER, '/');
-        $separator = '\s*[-–—|·•:]\s*';
+        $separator = '\s*[-–—|·•:]+\s*';
 
         $stripped = preg_replace("/$separator$placeholder|$placeholder$separator/u", '', $title, 1);
 
