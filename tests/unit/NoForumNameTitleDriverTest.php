@@ -3,7 +3,7 @@
 /*
  * This file is part of ianm/no-meta-title.
  *
- * Copyright (c) 2021 - 2026 IanM.
+ * Copyright (c) 2021 - 2022 IanM.
  *
  * For the full copyright and license information, please view the LICENSE.md
  * file that was distributed with this source code.
@@ -23,7 +23,7 @@ use Symfony\Component\Translation\Loader\ArrayLoader;
 class NoForumNameTitleDriverTest extends TestCase
 {
     private const CORE_EN = [
-        'core.lib.meta_titles.with_page_title' => '{pageNumber, plural, =1 {{pageTitle} - {forumName}} other {{pageTitle}: Page # - {forumName}}}',
+        'core.lib.meta_titles.with_page_title'    => '{pageNumber, plural, =1 {{pageTitle} - {forumName}} other {{pageTitle}: Page # - {forumName}}}',
         'core.lib.meta_titles.without_page_title' => '{pageNumber, plural, =1 {{forumName}} other {Page # - {forumName}}}',
     ];
 
@@ -86,18 +86,19 @@ class NoForumNameTitleDriverTest extends TestCase
     public function translatedFormats(): array
     {
         return [
-            'hyphen' => ['{pageTitle}: Seite {pageNumber} - {forumName}', 'Alle Diskussionen: Seite 3'],
-            'en dash' => ['{pageTitle} (Seite {pageNumber}) – {forumName}', 'Alle Diskussionen (Seite 3)'],
-            'em dash' => ['{pageTitle}, Seite {pageNumber} — {forumName}', 'Alle Diskussionen, Seite 3'],
-            'pipe' => ['{pageTitle}: Seite {pageNumber} | {forumName}', 'Alle Diskussionen: Seite 3'],
+            'hyphen'           => ['{pageTitle}: Seite {pageNumber} - {forumName}', 'Alle Diskussionen: Seite 3'],
+            'en dash'          => ['{pageTitle} (Seite {pageNumber}) – {forumName}', 'Alle Diskussionen (Seite 3)'],
+            'em dash'          => ['{pageTitle}, Seite {pageNumber} — {forumName}', 'Alle Diskussionen, Seite 3'],
+            'pipe'             => ['{pageTitle}: Seite {pageNumber} | {forumName}', 'Alle Diskussionen: Seite 3'],
             'forum name first' => ['{forumName} | {pageTitle}: Seite {pageNumber}', 'Alle Diskussionen: Seite 3'],
-            'double colon' => ['{pageTitle}: Seite {pageNumber} :: {forumName}', 'Alle Diskussionen: Seite 3'],
-            'no spaces' => ['{pageTitle}: Seite {pageNumber}|{forumName}', 'Alle Diskussionen: Seite 3'],
+            'double colon'     => ['{pageTitle}: Seite {pageNumber} :: {forumName}', 'Alle Diskussionen: Seite 3'],
+            'no spaces'        => ['{pageTitle}: Seite {pageNumber}|{forumName}', 'Alle Diskussionen: Seite 3'],
         ];
     }
 
     /**
      * @test
+     *
      * @dataProvider translatedFormats
      */
     public function later_pages_remove_the_forum_name_and_its_separator(string $format, string $expected)

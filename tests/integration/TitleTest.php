@@ -3,7 +3,7 @@
 /*
  * This file is part of ianm/no-meta-title.
  *
- * Copyright (c) 2021 - 2026 IanM.
+ * Copyright (c) 2021 - 2022 IanM.
  *
  * For the full copyright and license information, please view the LICENSE.md
  * file that was distributed with this source code.
@@ -27,7 +27,7 @@ class TitleTest extends TestCase
         $this->setting('forum_title', 'My Forum');
 
         $this->prepareDatabase([
-            'users' => [$this->normalUser()],
+            'users'       => [$this->normalUser()],
             'discussions' => [
                 ['id' => 1, 'title' => 'Tom & Jerry', 'slug' => 'tom-jerry', 'created_at' => Carbon::now(), 'user_id' => 2, 'first_post_id' => 1, 'comment_count' => 1, 'is_private' => 0],
             ],
