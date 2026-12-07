@@ -12,7 +12,7 @@
     "forum": "https://discuss.flarum.org/d/27924"
   },
   "require": {
-    "flarum/core": "^1.8.0"
+    "flarum/core": "^2.0.0"
   },
   "authors": [
     {
@@ -33,11 +33,14 @@
     },
     "flagrow": {
       "discuss": "https://discuss.flarum.org/d/27924"
+    },
+    "branch-alias": {
+      "dev-2.x": "2.x-dev"
     }
   },
   "require-dev": {
-    "flarum/phpstan": "^1.8",
-    "flarum/testing": "^1.0.0"
+    "flarum/phpstan": "^2.0.1",
+    "flarum/testing": "^2.0.0"
   },
   "scripts": {
     "test": [

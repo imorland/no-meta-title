@@ -12,8 +12,12 @@
 namespace IanM\NoMetaTitle\Tests\integration;
 
 use Carbon\Carbon;
+use Flarum\Discussion\Discussion;
+use Flarum\Post\Post;
 use Flarum\Testing\integration\RetrievesAuthorizedUsers;
 use Flarum\Testing\integration\TestCase;
+use Flarum\User\User;
+use PHPUnit\Framework\Attributes\Test;
 
 class TitleTest extends TestCase
 {
@@ -27,11 +31,11 @@ class TitleTest extends TestCase
         $this->setting('forum_title', 'My Forum');
 
         $this->prepareDatabase([
-            'users'       => [$this->normalUser()],
-            'discussions' => [
+            User::class       => [$this->normalUser()],
+            Discussion::class => [
                 ['id' => 1, 'title' => 'Tom & Jerry', 'slug' => 'tom-jerry', 'created_at' => Carbon::now(), 'user_id' => 2, 'first_post_id' => 1, 'comment_count' => 1, 'is_private' => 0],
             ],
-            'posts' => [
+            Post::class => [
                 ['id' => 1, 'discussion_id' => 1, 'created_at' => Carbon::now(), 'user_id' => 2, 'type' => 'comment', 'content' => '<t><p>Hello</p></t>', 'number' => 1],
             ],
         ]);
@@ -44,19 +48,19 @@ class TitleTest extends TestCase
         return preg_match('#<title>(.*?)</title>#s', $body, $matches) ? $matches[1] : null;
     }
 
-    /** @test */
+    #[Test]
     public function homepage_title_is_the_forum_name()
     {
         $this->assertEquals('My Forum', $this->titleOf('/'));
     }
 
-    /** @test */
+    #[Test]
     public function discussion_title_has_no_forum_name()
     {
         $this->assertEquals('Tom &amp; Jerry', $this->titleOf('/d/1-tom-jerry'));
     }
 
-    /** @test */
+    #[Test]
     public function later_pages_keep_the_page_number_without_the_forum_name()
     {
         $this->assertEquals('All Discussions: Page 2', $this->titleOf('/all', ['page' => 2]));
