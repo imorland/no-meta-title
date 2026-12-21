@@ -30,14 +30,23 @@ class TitleTest extends TestCase
         $this->extension('ianm-no-meta-title');
         $this->setting('forum_title', 'My Forum');
 
+        $discussions = [
+            ['id' => 1, 'title' => 'Tom & Jerry', 'slug' => 'tom-jerry', 'created_at' => Carbon::now(), 'user_id' => 2, 'first_post_id' => 1, 'comment_count' => 1, 'is_private' => 0],
+        ];
+        $posts = [
+            ['id' => 1, 'discussion_id' => 1, 'created_at' => Carbon::now(), 'user_id' => 2, 'type' => 'comment', 'content' => '<t><p>Hello</p></t>', 'number' => 1],
+        ];
+
+        // Enough for the discussion list to have a second page.
+        foreach (range(2, 25) as $id) {
+            $discussions[] = ['id' => $id, 'title' => "Discussion $id", 'slug' => "discussion-$id", 'created_at' => Carbon::now(), 'user_id' => 2, 'first_post_id' => $id, 'comment_count' => 1, 'is_private' => 0];
+            $posts[] = ['id' => $id, 'discussion_id' => $id, 'created_at' => Carbon::now(), 'user_id' => 2, 'type' => 'comment', 'content' => '<t><p>Hello</p></t>', 'number' => 1];
+        }
+
         $this->prepareDatabase([
             User::class       => [$this->normalUser()],
-            Discussion::class => [
-                ['id' => 1, 'title' => 'Tom & Jerry', 'slug' => 'tom-jerry', 'created_at' => Carbon::now(), 'user_id' => 2, 'first_post_id' => 1, 'comment_count' => 1, 'is_private' => 0],
-            ],
-            Post::class => [
-                ['id' => 1, 'discussion_id' => 1, 'created_at' => Carbon::now(), 'user_id' => 2, 'type' => 'comment', 'content' => '<t><p>Hello</p></t>', 'number' => 1],
-            ],
+            Discussion::class => $discussions,
+            Post::class       => $posts,
         ]);
     }
 
